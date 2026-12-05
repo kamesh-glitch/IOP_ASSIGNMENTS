@@ -179,15 +179,19 @@ int main() {
                 }
                 printf("\n");
                 for (int i=0; i<5; i++) {
-                    for (int j=0; j<5-i; j++) {
-                        if (a[j] > a[j+1]) {
-                            temp = a[j];
-                            a[j] = a[j+1];
-                            a[j+1] = temp;
+                    int min = 99999999, minIndex = i;
+                    for (int j=i; j<6; j++) {
+                        if (a[j] < min) {
+                            min = a[j];
+                            minIndex = j;
                         }
+
                     }
+                    temp = a[i];
+                    a[i] = a[minIndex];
+                    a[minIndex] = temp;
                 }
-                printf("Array after sorting: ");
+                printf("Array after sorting(Selection sort): ");
                 for (int i=0; i<6; i++) {
                     printf("%d ", a[i]);
                 }
